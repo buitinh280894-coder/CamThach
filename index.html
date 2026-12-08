@@ -222,11 +222,11 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
         <label class="f">Địa điểm nhận</label>
         <input type="text" id="inDiaDiem" value="Hội Trường UBND Xã Cẩm Thạch" placeholder="VD: Điện Máy Xanh Cẩm Thạch">
         <label class="f">Thời gian nhận</label>
-        <input type="text" id="inThoiGian" value="07h30 - 11h30, ngày 17/12/2026" placeholder="VD: 7h30 – 11h00, ngày 15/12/2026">
+        <input type="text" id="inThoiGian" value="07h30 - 11h30, ngày 22/12/2026" placeholder="VD: 7h30 – 11h00, ngày 15/12/2026">
         <label class="f">Ngày ký – Cửa hàng (bên trái)</label>
-        <input type="text" id="inNgay" value="Cẩm Thạch, Ngày 17 tháng 12 năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
+        <input type="text" id="inNgay" value="Cẩm Thạch, Ngày 22 tháng 12 năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
         <label class="f">Ngày ký – UBND (bên phải)</label>
-        <input type="text" id="inNgay2" value="Cẩm Thạch, Ngày 17 tháng 12 năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
+        <input type="text" id="inNgay2" value="Cẩm Thạch, Ngày 22 tháng 12 năm 2026" placeholder="VD: Cẩm Thạch, ngày 15 tháng 12 năm 2026">
         <label class="f">Người ký – Cửa hàng (bên trái)</label>
         <input type="text" id="inKy1" value="Bùi Văn Tình" placeholder="VD: Nguyễn Văn A">
         <label class="f">Người ký – UBND (bên phải)</label>
@@ -576,12 +576,12 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
     try{
       const o = {}; SET_IDS.forEach(id => o[id] = document.getElementById(id).value);
       o.addXa = $('#addXa').checked; o.layout = $('input[name=layout]:checked').value;
-      localStorage.setItem(KEY + '.v4', JSON.stringify(o));
+      localStorage.setItem(KEY + '.v5', JSON.stringify(o));
     }catch(e){}
   }
   function loadSettings(){
     try{
-      const o = JSON.parse(localStorage.getItem(KEY + '.v4') || 'null'); if (!o) return;
+      const o = JSON.parse(localStorage.getItem(KEY + '.v5') || 'null'); if (!o) return;
       SET_IDS.forEach(id => { if (o[id] != null) document.getElementById(id).value = o[id]; });
       $('#addXa').checked = !!o.addXa;
       const r = document.querySelector('input[name=layout][value="' + o.layout + '"]'); if (r) r.checked = true;
