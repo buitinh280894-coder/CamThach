@@ -250,7 +250,7 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
             <button type="button" class="btn btn-ghost btn-sm" id="adjReset">↺ Mặc định</button></div>
         </div>
         <div class="hint">Ảnh nền trắng sẽ tự được tách nền và cắt sát nét chữ ký.</div>
-        <label class="chk"><input type="checkbox" id="addXa"> Ghép “Xã / Phường” vào sau địa chỉ (Thôn …, Xã …)</label>
+        <label class="chk"><input type="checkbox" id="addXa" checked> Ghép “Xã / Phường” vào sau địa chỉ (Thôn …, Xã …)</label>
         <details>
           <summary>Định dạng số phiếu</summary>
           <div class="row2">
@@ -576,12 +576,12 @@ table.list input{accent-color:var(--brand);width:15px;height:15px}
     try{
       const o = {}; SET_IDS.forEach(id => o[id] = document.getElementById(id).value);
       o.addXa = $('#addXa').checked; o.layout = $('input[name=layout]:checked').value;
-      localStorage.setItem(KEY + '.v2', JSON.stringify(o));
+      localStorage.setItem(KEY + '.v3', JSON.stringify(o));
     }catch(e){}
   }
   function loadSettings(){
     try{
-      const o = JSON.parse(localStorage.getItem(KEY + '.v2') || 'null'); if (!o) return;
+      const o = JSON.parse(localStorage.getItem(KEY + '.v3') || 'null'); if (!o) return;
       SET_IDS.forEach(id => { if (o[id] != null) document.getElementById(id).value = o[id]; });
       $('#addXa').checked = !!o.addXa;
       const r = document.querySelector('input[name=layout][value="' + o.layout + '"]'); if (r) r.checked = true;
